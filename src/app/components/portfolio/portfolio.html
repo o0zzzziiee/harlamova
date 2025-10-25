@@ -1,0 +1,58 @@
+<section id="portfolio" class="portfolio">
+  <div class="container">
+    <h2>Portfolio</h2>
+
+    <div class="masonry-grid">
+      <div
+        *ngFor="let category of categories"
+        class="masonry-item"
+        (click)="openCategory(category)"
+      >
+        <div class="photo-card">
+          <img [src]="category.preview.src" [alt]="category.preview.alt" loading="lazy" />
+          <div class="photo-overlay">
+            <div class="photo-title">{{ category.title }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" [class.active]="selectedCategory">
+    <div class="modal-content">
+      <button class="modal-close" (click)="closeCarousel()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M18 6L6 18M6 6l12 12"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+
+      <button class="modal-nav prev" (click)="prevPhoto()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M15 18L9 12L15 6"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+
+      <div class="modal-image" *ngIf="currentPhoto">
+        <img [src]="currentPhoto.src" [alt]="currentPhoto.alt" />
+        <div class="modal-title">{{ currentPhoto.title }}</div>
+      </div>
+
+      <button class="modal-nav next" (click)="nextPhoto()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+    <div class="modal-backdrop" (click)="closeCarousel()"></div>
+  </div>
+</section>
